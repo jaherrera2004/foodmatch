@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodMatch - Recetas de Comida</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../static/css/Userpage.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img src="../../static/resources/logo.png" alt="FoodMatch Logo" class="logo">
+            </div>
+
+            <ul class="list-unstyled components">
+                <!-- Top section -->
+                <li class="top-section">
+                    <a href="/perfil" id="user-profile-link"><i class="fas fa-user"></i> <span
+                            class="menu-text">Mi Perfil</span></a>
+                </li>
+
+                <!-- Middle section -->
+                <li class="middle-section active">
+                    <a href="/panel"><i class="fas fa-search"></i> <span class="menu-text">Buscar
+                            Recetas</span></a>
+                </li>
+                <li class="middle-section">
+                    <a href="/recetas/favoritas"><i class="fas fa-bookmark"></i> <span class="menu-text">Recetas
+                            Favoritas</span></a>
+                </li>
+                <li class="middle-section ">
+                    <a href="/ingredientes"><i class="fas fa-carrot"></i> <span class="menu-text">Mis
+                            Ingredientes</span></a>
+                </li>
+
+
+                <!-- Bottom section -->
+                <li class="bottom-section">
+                     <button onclick="CerrarSesion()" class="btn btn-danger w-100 d-flex align-items-center justify-content-center">
+                         <i class="fas fa-sign-out-alt me-2"></i> <span class="menu-text">Cerrar Sesión</span>
+                     </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+
+           <!-- Search Bar -->
+            <div class="container search-container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Buscar receta..." id="search-input">
+                            <button class="btn btn-search" type="button" id="search-button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de recomendación -->
+            <div class="container text-center my-4">
+                <button class="btn btn-submit btn-lg" id="recommendation-button">
+                    <i class="fas fa-lightbulb"></i> Quiero una recomendación
+                </button>
+            </div>
+
+
+            <div class="container recipe-container" id="recipe-container">
+                <div class="row" id="recipes-row">
+                    <div class="col-12 text-center py-5" id="loading-placeholder">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-2">Cargando recetas...</p>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Modal para recomendación de recetas -->
+            <div class="modal fade" id="recommendationModal" tabindex="-1" aria-labelledby="recommendationModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="recommendationModalLabel">Recomendación de Recetas</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="recommendation-form">
+                            <div class="mb-3">
+                                <label for="categories-select" class="form-label">Selecciona una categoría:</label>
+                                <div class="d-flex gap-2">
+                                    <select id="categories-select" class="form-control" style="width: 100%;" required></select>
+                                    <button type="button" class="btn btn-outline-primary" id="add-category-button">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lista de categorías seleccionadas -->
+                            <ul id="selected-categories-list" class="list-group mb-3"></ul>
+
+                            <div class="alert alert-info text-center">
+                                <p class="mb-2">Usaremos los ingredientes que tienes guardados.</p>
+                                <a href="/ingredientes" id="view-ingredients-button" class="btn btn-outline-primary d-flex align-items-center justify-content-center">
+                                    <i class="fas fa-carrot me-2"></i> Ver mis ingredientes
+                                </a>
+                            </div>
+                        </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-submit" id="submit-recommendation">Obtener recomendación</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer mt-5 py-4 text-center">
+                <div class="container">
+                    <p class="mb-1">FoodMatch</p>
+                    <p class="mb-1">Contacto: Foodmatch@gmail.com</p>
+                    <p class="mb-0">© 2025 FoodMatch. Reservados todos los derechos</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="{{ url_for('static', filename='js/usuario/UsuarioRecetasApi.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/usuario/scriptUserPage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth/AuthUsuario.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/usuario/RecomendacionRecetas.js') }}"></script>
+
+  
+
+</body>
+
+</html>

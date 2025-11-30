@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodMatch - Detalles de Receta</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../static/css/Userpage.css">
+    <link rel="stylesheet" href="../../static/css/verReceta.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img src="../../static/resources/logo.png" alt="FoodMatch Logo" class="logo">
+            </div>
+            
+            <ul class="list-unstyled components">
+                <!-- Top section -->
+                <li class="top-section">
+                    <a href="/perfil" id="user-profile-link"><i class="fas fa-user"></i> <span class="menu-text">Mi Perfil</span></a>
+                </li>
+                
+                <!-- Middle section -->
+                <li class="middle-section">
+                    <a href="/panel"><i class="fas fa-search"></i> <span class="menu-text">Buscar Recetas</span></a>
+                </li>
+                <li class="middle-section">
+                    <a href="/recetas/favoritas"><i class="fas fa-bookmark"></i> <span class="menu-text">Recetas Favoritas</span></a>
+                </li>
+                <li class="middle-section">
+                    <a href="/ingredientes"><i class="fas fa-carrot"></i> <span class="menu-text">Mis Ingredientes</span></a>
+                </li>
+                
+                <!-- Bottom section -->
+                <li class="bottom-section">
+                    <button onclick="CerrarSesion()" class="btn btn-danger w-100 d-flex align-items-center justify-content-center">
+                         <i class="fas fa-sign-out-alt me-2"></i> <span class="menu-text">Cerrar Sesión</span>
+                     </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+
+             <!-- Contenido de la receta -->
+             <div class="recipe-detail-container">
+                <!-- Cabecera de la receta con imagen de fondo -->
+                <div class="recipe-header" id="recipe-header">
+                    <div class="recipe-header-overlay">
+                        <div class="container">
+                            <div class="recipe-header-content">
+                                <h1 id="recipe-title">Cargando receta...</h1>
+                                <div class="recipe-actions">
+                                    <button class="btn btn-favorite" id="btn-favorite">
+                                        <i class="far fa-heart"></i> Guardar
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido principal -->
+                <div class="container my-4">
+                    <div class="row">
+                        <!-- Columna principal -->
+                        <div class="col-lg-8">
+
+
+                            <!-- Ingredientes -->
+                            <div class="recipe-section">
+                                <h3 class="section-title">Ingredientes</h3>
+                                <div class="ingredients-container" id="ingredients-container">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Cargando...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pasos de preparación -->
+                            <div class="recipe-section">
+                                <h3 class="section-title">Preparación</h3>
+                                <div class="preparation-steps" id="preparation-steps">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Cargando...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar de información -->
+                        <div class="col-lg-4">
+                            <div class="recipe-info-sidebar">
+                                <!-- Información dietética detallada -->
+                                <div class="info-card">
+                                    <h4>Información dietética</h4>
+                                    <div class="diet-info" id="diet-info">
+                                        <div class="diet-item" id="is-vegetarian-detail">
+                                            <i class="fas fa-leaf"></i>
+                                            <span>Vegetariano</span>
+                                        </div>
+                                        <div class="diet-item diet-no" id="is-vegan-detail">
+                                            <i class="fas fa-seedling"></i>
+                                            <span>No vegano</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Categorías detalladas -->
+                                <div class="info-card">
+                                    <h4>Categorías</h4>
+                                    <div id="categories-detail">
+                                        <div class="category-detail-item">
+                                            <h5>Cargando categorías...</h5>
+                                            <p>Espere un momento...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer mt-5 py-4 text-center">
+                <div class="container">
+                    <p class="mb-1">FoodMatch</p>
+                    <p class="mb-1">Contacto: Foodmatch@gmail.com</p>
+                    <p class="mb-0">© 2025 FoodMatch. Reservados todos los derechos</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/usuario/VerRecetaApi.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/usuario/scriptUserPage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth/AuthUsuario.js') }}"></script>
+
+   
+    
+</body>
+</html>
